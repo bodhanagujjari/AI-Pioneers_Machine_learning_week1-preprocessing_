@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Titanic Survival Predictor</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 20px; background: #f7f8fa; }
+        h1 { font-size: 22px; color: #1f3864; }
+        form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        label { display: block; margin-top: 12px; font-size: 14px; color: #333; }
+        input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { margin-top: 18px; width: 100%; padding: 10px; background: #2e5395; color: white; border: none; border-radius: 4px; font-size: 15px; cursor: pointer; }
+        button:hover { background: #1f3864; }
+        .result { margin-top: 20px; padding: 14px; border-radius: 6px; font-weight: bold; text-align: center; }
+        .survived { background: #dff5e1; color: #1e7d32; }
+        .died { background: #fbe4e4; color: #a52a2a; }
+        .error { margin-top: 20px; padding: 12px; background: #fbe4e4; color: #a52a2a; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <h1>🚢 Titanic Survival Predictor</h1>
+    <p>Week 4 Capstone — enter passenger details to get a live prediction from the trained model.</p>
+
+    <form action="/predict" method="post">
+        <label>Passenger Class</label>
+        <select name="pclass">
+            <option value="1">1st Class</option>
+            <option value="2">2nd Class</option>
+            <option value="3" selected>3rd Class</option>
+        </select>
+
+        <label>Sex</label>
+        <select name="sex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+
+        <label>Age</label>
+        <input type="number" name="age" value="22" min="0" max="100" step="1" required>
+
+        <label>Siblings / Spouses Aboard</label>
+        <input type="number" name="sibsp" value="0" min="0" required>
+
+        <label>Parents / Children Aboard</label>
+        <input type="number" name="parch" value="0" min="0" required>
+
+        <label>Fare Paid</label>
+        <input type="number" name="fare" value="7.25" min="0" step="0.01" required>
+
+        <label>Port of Embarkation</label>
+        <select name="embarked">
+            <option value="S" selected>Southampton</option>
+            <option value="C">Cherbourg</option>
+            <option value="Q">Queenstown</option>
+        </select>
+
+        <button type="submit">Predict Survival</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result {{ 'survived' if prediction.survived == 1 else 'died' }}">
+        {{ prediction.label }} — {{ prediction.probability }}% survival probability
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">Error: {{ error }}</div>
+    {% endif %}
+</body>
+</html>
